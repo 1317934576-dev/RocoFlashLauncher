@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Flash Player</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111827;color:#fff;font-family:system-ui,sans-serif}
+#tip{padding:10px;color:#cbd5e1;font-size:13px}
+#stage{height:calc(100vh - 55px);width:100%;background:#000;display:flex;align-items:center;justify-content:center}
+ruffle-player{width:100%;height:100%}
+</style>
+<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+</head>
+<body>
+<div id="tip">粘贴可访问的 SWF 地址或 Flash 游戏网页地址。兼容性取决于游戏本身。</div>
+<div id="stage">等待加载内容…</div>
+<script>
+window.loadGame=function(url){
+ const stage=document.getElementById('stage');
+ stage.innerHTML='';
+ if(!/^https?:\/\//i.test(url)){stage.textContent='请输入有效的 http/https 地址';return;}
+ if(/\.swf(?:$|[?#])/i.test(url)){
+   if(!window.RufflePlayer){stage.textContent='Ruffle 加载失败，请检查网络';return;}
+   const player=window.RufflePlayer.newest().createPlayer();
+   player.style.width='100%';player.style.height='100%';
+   stage.appendChild(player);player.load(url);
+ }else{
+   const frame=document.createElement('iframe');
+   frame.src=url;frame.allow='autoplay; fullscreen';
+   frame.style='border:0;width:100%;height:100%';
+   stage.appendChild(frame);
+ }
+};
+</script>
+</body>
+</html>
